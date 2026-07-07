@@ -28,8 +28,13 @@ RSS/Atom feeds ──► dedupe + 24h filter ──► IOC extraction (regex)
                                        ──► output/YYYY-MM-DD/bulletin.{md,html}
 ```
 
-1. **Collect** — configurable RSS/Atom feeds (`config.yaml`). Defaults: CISA
-   Advisories, The Hacker News, BleepingComputer.
+1. **Collect** — configurable RSS/Atom feeds (`config.yaml`). Ships with 21
+   curated sources: government CERTs (CISA, INCIBE-CERT), news outlets (The
+   Hacker News, BleepingComputer, Dark Reading, SecurityWeek, The Record,
+   Infosecurity Magazine, GBHackers), vendor threat research (Unit 42, Cisco
+   Talos, Check Point Research, Securelist, WeLiveSecurity, CrowdStrike,
+   Microsoft Security, Proofpoint, Recorded Future) and analyst blogs (SANS
+   ISC, Krebs on Security, Schneier on Security).
 2. **Deduplicate & filter** — by link and normalized title, keeping only the
    last 24 hours (configurable).
 3. **Extract IOCs** — IPv4/IPv6, domains, URLs, MD5/SHA1/SHA256, CVE IDs.

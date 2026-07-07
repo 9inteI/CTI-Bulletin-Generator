@@ -1,11 +1,51 @@
 # cti-bulletin-generator configuration
 feeds:
+  # Government / CERT advisories
   - name: CISA Advisories
     url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  - name: INCIBE-CERT Avisos
+    url: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed
+  # News outlets
   - name: The Hacker News
     url: https://feeds.feedburner.com/TheHackersNews
   - name: BleepingComputer
     url: https://www.bleepingcomputer.com/feed/
+  - name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+  - name: The Record
+    url: https://therecord.media/feed
+  - name: Infosecurity Magazine
+    url: https://www.infosecurity-magazine.com/rss/news/
+  - name: GBHackers
+    url: https://gbhackers.com/feed/
+  # Vendor threat research
+  - name: Unit 42 (Palo Alto)
+    url: https://unit42.paloaltonetworks.com/feed/
+  - name: Cisco Talos
+    url: https://blog.talosintelligence.com/rss/
+  - name: Check Point Research
+    url: https://research.checkpoint.com/feed/
+  - name: Securelist (Kaspersky)
+    url: https://securelist.com/feed/
+  - name: WeLiveSecurity (ESET)
+    url: https://www.welivesecurity.com/en/rss/feed/
+  - name: CrowdStrike Blog
+    url: https://www.crowdstrike.com/blog/feed/
+  - name: Microsoft Security Blog
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+  - name: Proofpoint Threat Insight
+    url: https://www.proofpoint.com/us/rss.xml
+  - name: Recorded Future
+    url: https://www.recordedfuture.com/feed
+  # Analyst blogs / diaries
+  - name: SANS ISC Diary
+    url: https://isc.sans.edu/rssfeed_full.xml
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+  - name: Schneier on Security
+    url: https://www.schneier.com/feed/atom/
 
 # Only articles published within this window are included.
 lookback_hours: 24
