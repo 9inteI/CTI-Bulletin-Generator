@@ -6,7 +6,8 @@ threat-intel feeds, extracts IOCs, maps techniques to MITRE ATT&CK, and uses
 an LLM to draft an executive-ready bulletin with facts and analytical
 judgement kept clearly separated (SATs style).
 
-> 📄 See a real sample: [`examples/2026-07-07/bulletin.md`](examples/2026-07-07/bulletin.md)
+> 📄 See a real sample: [`examples/2026-07-07/bulletin.md`](examples/2026-07-07/bulletin.md) —
+> actual pipeline output from live feeds, generated locally with Ollama (`llama3.2`).
 
 ## Screenshots
 
@@ -36,7 +37,8 @@ RSS/Atom feeds ──► dedupe + 24h filter ──► IOC extraction (regex)
    feed infrastructure.
 4. **Map to MITRE ATT&CK** — keyword → technique lookup table shipped as JSON
    ([`src/cti_bulletin/data/attack_keywords.json`](src/cti_bulletin/data/attack_keywords.json)).
-5. **Draft the bulletin** — the LLM writes: a TL;DR for leadership, a facts
+5. **Draft the bulletin** — the LLM (local Ollama by default, OpenAI optional)
+   writes: a TL;DR for leadership, a facts
    section, an analyst assessment with estimative language and confidence
    levels, and a technical section for defenders. The **"IOCs to Block"
    appendix is generated deterministically from the extracted data — never by
@@ -57,7 +59,7 @@ pip install -e ".[dev]"
 ## Usage
 
 ```bash
-# Full run (needs an LLM — see below)
+# Full run — uses local Ollama by default, no API key needed
 cti-bulletin
 
 # Test the whole pipeline WITHOUT any API key: prints articles, IOCs, ATT&CK
@@ -73,21 +75,24 @@ No keys are ever stored in files — everything comes from the environment:
 
 | Variable | Purpose |
 |---|---|
+| `CTI_LLM_PROVIDER` | Force provider: `ollama` or `openai` |
+| `OLLAMA_MODEL` | Override the local model name |
+| `OLLAMA_BASE_URL` | Ollama endpoint (default `http://localhost:11434`) |
 | `OPENAI_API_KEY` | OpenAI (or compatible) API key |
 | `OPENAI_BASE_URL` | Override the OpenAI-compatible endpoint |
-| `CTI_LLM_PROVIDER` | Force provider: `openai` or `ollama` |
-| `OLLAMA_BASE_URL` | Ollama endpoint (default `http://localhost:11434`) |
 
 Behavior:
 
-- Provider defaults to `openai` (`llm.provider` in `config.yaml`).
-- If `OPENAI_API_KEY` is missing, it **automatically falls back to local
-  Ollama**, so the tool works fully offline:
+- Provider defaults to **local Ollama** (`llm.provider` in `config.yaml`), so
+  the tool works fully offline with no API key:
 
 ```bash
-ollama pull llama3.1
-cti-bulletin            # no API key needed
+ollama pull llama3.2
+cti-bulletin
 ```
+
+- To use OpenAI instead: `CTI_LLM_PROVIDER=openai OPENAI_API_KEY=sk-… cti-bulletin`.
+  If the key is missing, it automatically falls back to Ollama.
 
 Models and endpoints are configured in `config.yaml`; prompt templates live
 in [`prompts/`](prompts/) (`system.md` sets the analyst persona and SATs
@@ -107,11 +112,11 @@ feeds:
 lookback_hours: 24
 
 llm:
-  provider: openai        # or "ollama"
+  provider: ollama        # local by default; or "openai"
+  ollama:
+    model: llama3.2
   openai:
     model: gpt-4o-mini
-  ollama:
-    model: llama3.1
 
 output_dir: output
 ```
