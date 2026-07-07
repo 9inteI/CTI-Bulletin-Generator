@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cti-bulletin-generator"
+version = "0.1.0"
+description = "Automated daily cyber threat intelligence bulletin generator for CTI analysts"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "9intel" }]
+keywords = ["cti", "threat-intelligence", "ioc", "mitre-attack", "security"]
+dependencies = [
+    "feedparser>=6.0",
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+cti-bulletin = "cti_bulletin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
