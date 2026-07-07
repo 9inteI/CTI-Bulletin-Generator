@@ -8,6 +8,16 @@ judgement kept clearly separated (SATs style).
 
 > 📄 See a real sample: [`examples/2026-07-07/bulletin.md`](examples/2026-07-07/bulletin.md)
 
+## Screenshots
+
+**`--dry-run` mode** — full pipeline (feeds → dedupe → IOCs → ATT&CK) without any LLM/API key:
+
+![Dry-run output](docs/img/dry-run.png)
+
+**Generated HTML bulletin** — real run against live feeds using a local Ollama model:
+
+![Generated HTML bulletin](docs/img/bulletin-html.png)
+
 ## Pipeline
 
 ```
