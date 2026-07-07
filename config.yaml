@@ -1,0 +1,29 @@
+# cti-bulletin-generator configuration
+feeds:
+  - name: CISA Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+
+# Only articles published within this window are included.
+lookback_hours: 24
+
+# HTTP settings for feed fetching.
+http:
+  timeout_seconds: 20
+  user_agent: "cti-bulletin-generator/0.1 (+https://github.com/9inteI/CTI-Bulletin-Generator)"
+
+llm:
+  # "openai" or "ollama". Overridable with CTI_LLM_PROVIDER env var.
+  provider: openai
+  openai:
+    # API key is read from OPENAI_API_KEY — never put secrets in this file.
+    model: gpt-4o-mini
+    base_url: https://api.openai.com/v1
+  ollama:
+    model: llama3.1
+    base_url: http://localhost:11434
+
+output_dir: output
