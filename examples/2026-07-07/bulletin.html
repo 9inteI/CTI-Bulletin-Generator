@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Intel Bulletin 2026-07-07</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 860px;
+         margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1f2430; }
+  h1, h2 { border-bottom: 2px solid #d6dbe4; padding-bottom: .3rem; }
+  code, pre { background: #f4f6f9; border-radius: 4px; font-size: .9em; }
+  pre { padding: .8rem; overflow-x: auto; }
+  code { padding: .1rem .3rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #d6dbe4; padding: .4rem .6rem; text-align: left; }
+  blockquote { border-left: 4px solid #7a8699; margin-left: 0; padding-left: 1rem; color: #4a5265; }
+</style>
+</head>
+<body>
+<h1>Daily Threat Intelligence Bulletin — 2026-07-07</h1>
+<h2>TL;DR — Executive Summary</h2>
+<p>Today's most significant development is a newly disclosed Linux virtualization flaw ("Januscape") that allows a guest virtual machine to escape onto the host, affecting cloud and on-premises infrastructure alike. Separately, several reports highlight growing risk in AI-assisted software development: attackers can abuse agentic coding workflows and CI pipelines to exfiltrate private source code. Law enforcement had a good day — arrests linked to pro-Russian hacktivist groups and progress in the Scattered Spider investigation — but this does not reduce short-term exposure. Leadership should be aware that our virtualization patching cadence and our policies around AI coding tools are the two areas where today's news most directly translates into business risk.</p>
+<h2>Key Developments (Facts)</h2>
+<ul>
+<li>Spanish police arrested a suspected member of pro-Russian hacktivist groups involved in DDoS campaigns against European targets (BleepingComputer).</li>
+<li>A public GitHub issue could trick GitHub agentic workflows into leaking private repository data, according to new research (The Hacker News).</li>
+<li>Researchers described a GitHub Actions attack pattern that evades common CI security scanners (BleepingComputer).</li>
+<li>A court filing revealed that a Windows device identifier helped the FBI trace an alleged Scattered Spider member (The Hacker News).</li>
+<li>A flaw in Writer AI's agent previews could leak session tokens across tenants; the vendor has deployed a fix (The Hacker News).</li>
+<li>A new Linux kernel flaw dubbed "Januscape" allows virtual machine escape on Intel and AMD devices; patches are being rolled out by major distributions (BleepingComputer).</li>
+</ul>
+<h2>Analyst Assessment (Judgement)</h2>
+<p>We assess with <strong>high confidence</strong> that the Januscape VM-escape flaw will attract rapid exploit development, given the historical pattern of virtualization escape vulnerabilities being weaponized within weeks of disclosure. Organizations running multi-tenant or internet-adjacent hypervisors should treat this as their top patching priority for the next 72 hours.</p>
+<p>We assess with <strong>moderate confidence</strong> that attacks targeting AI-assisted development pipelines (agentic workflows, CI/CD, coding assistants) represent an emerging campaign pattern rather than isolated research findings. Three independent reports in a single day suggest both researcher and attacker attention is converging on this attack surface. Enterprises adopting AI coding tools should assume that prompt-injection-style abuse of automation is now a practical, not theoretical, risk.</p>
+<p>The arrests reported today are unlikely to reduce hacktivist DDoS volume in the short term (<strong>low confidence</strong> in any near-term decrease), as these groups historically absorb individual losses without operational disruption.</p>
+<h2>Technical Details for Defenders</h2>
+<p><strong>Januscape (Linux VM escape)</strong> — Affects KVM-based virtualization on Intel and AMD hardware. Exploitation status: proof-of-concept referenced, no confirmed in-the-wild use yet. ATT&amp;CK: T1068 (Exploitation for Privilege Escalation). Action: apply distribution kernel updates as released; prioritize multi-tenant hypervisors; monitor guest-to-host anomaly signals.</p>
+<p><strong>GitHub agentic workflow / Actions abuse</strong> — Attack pattern uses attacker-controlled issue content to influence automated agents with repository access. ATT&amp;CK: T1078 (Valid Accounts), T1195 (Supply Chain Compromise). Action: restrict agent/workflow permissions to least privilege, require human approval for workflows triggered by public input, audit <code>pull_request_target</code> and issue-triggered automation.</p>
+<p><strong>Writer AI session token leak</strong> — Cross-tenant token exposure via agent previews; vendor patched. Action: if in use, rotate session credentials and review tenant audit logs for anomalous access.</p>
+<h2>Appendix — IOCs to Block</h2>
+<p><em>No blockable IOCs were extracted from today's sources.</em></p>
+<hr />
+<p><em>Generated by cti-bulletin-generator from 20 articles (last 24h). LLM narrative reviewed sections are analyst-assist output; verify before external distribution.</em></p>
+</body>
+</html>
