@@ -51,7 +51,7 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         openai_base_url=os.environ.get(
             "OPENAI_BASE_URL", openai_raw.get("base_url", "https://api.openai.com/v1")
         ),
-        ollama_model=ollama_raw.get("model", "llama3.1"),
+        ollama_model=os.environ.get("OLLAMA_MODEL", ollama_raw.get("model", "llama3.1")),
         ollama_base_url=os.environ.get(
             "OLLAMA_BASE_URL", ollama_raw.get("base_url", "http://localhost:11434")
         ),
