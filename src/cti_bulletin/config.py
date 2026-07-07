@@ -25,7 +25,7 @@ class LLMConfig:
     provider: str = "openai"
     openai_model: str = "gpt-4o-mini"
     openai_base_url: str = "https://api.openai.com/v1"
-    ollama_model: str = "llama3.1"
+    ollama_model: str = "llama3.2"
     ollama_base_url: str = "http://localhost:11434"
 
 
@@ -51,7 +51,7 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         openai_base_url=os.environ.get(
             "OPENAI_BASE_URL", openai_raw.get("base_url", "https://api.openai.com/v1")
         ),
-        ollama_model=os.environ.get("OLLAMA_MODEL", ollama_raw.get("model", "llama3.1")),
+        ollama_model=os.environ.get("OLLAMA_MODEL", ollama_raw.get("model", "llama3.2")),
         ollama_base_url=os.environ.get(
             "OLLAMA_BASE_URL", ollama_raw.get("base_url", "http://localhost:11434")
         ),
